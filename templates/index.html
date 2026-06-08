@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block title %}Laboratorios | CryptoChat Educativo{% endblock %}
+
+{% block content %}
+<section class="workspace-band">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="row g-3 align-items-stretch">
+      <aside class="col-12 col-xl-3">
+        <div class="lab-panel h-100">
+          <div class="section-kicker">Algoritmos</div>
+          <div class="algorithm-list">
+            {% for algorithm in algorithms %}
+              {% if algorithm.id == 'vigenere' %}
+                {% set lab_target = 'vigenere' %}
+              {% elif algorithm.id == 'aes-256-cbc' %}
+                {% set lab_target = 'aes' %}
+              {% elif algorithm.id == 'rsa-oaep' %}
+                {% set lab_target = 'rsa' %}
+              {% elif algorithm.id == 'hybrid' %}
+                {% set lab_target = 'hybrid' %}
+              {% else %}
+                {% set lab_target = '' %}
+              {% endif %}
+              <button
+                class="algorithm-item {% if algorithm.id == 'vigenere' %}active{% endif %}"
+                type="button"
+                {% if lab_target %}data-lab="{{ lab_target }}"{% else %}disabled{% endif %}
+              >
+                <span>
+                  <strong>{{ algorithm.name }}</strong>
+                  <small>{{ algorithm.category }}</small>
+                </span>
+                <span class="status-dot"></span>
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+
+      <section class="col-12 col-xl-9">
+        <div id="vigenereLab" class="lab-module active">
+          <div class="lab-panel">
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mb-3">
+              <div>
+                <div class="section-kicker">Modulo 1</div>
+                <h1 class="h4 mb-0">Vigenere Cipher</h1>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Modo Vigenere">
+                <input class="btn-check" type="radio" name="mode" id="modeEncrypt" value="encrypt" checked>
+                <label class="btn" for="modeEncrypt">Cifrar</label>
+                <input class="btn-check" type="radio" name="mode" id="modeDecrypt" value="decrypt">
+                <label class="btn" for="modeDecrypt">Descifrar</label>
+              </div>
+            </div>
+
+            <form id="vigenereForm" class="row g-3">
+              <div class="col-12 col-lg-8">
+                <label for="textInput" class="form-label">Texto</label>
+                <textarea id="textInput" class="form-control code-input" rows="4" placeholder="HELLO">HELLO</textarea>
+              </div>
+              <div class="col-12 col-lg-4">
+                <label for="keyInput" class="form-label">Clave</label>
+                <input id="keyInput" class="form-control code-input" value="TCPIP" placeholder="TCPIP">
+                <button class="btn btn-primary w-100 mt-3" type="submit">
+                  <span class="button-label">Ejecutar laboratorio</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="alertBox" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12 col-lg-5">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Flujo</div>
+                <div id="flowView" class="flow-view"></div>
+              </div>
+            </section>
+            <section class="col-12 col-lg-7">
+              <div class="lab-panel h-100">
+                <div class="d-flex justify-content-between gap-2 align-items-center">
+                  <div>
+                    <div class="section-kicker">Resultado</div>
+                    <div id="resultText" class="result-text">AGATD</div>
+                  </div>
+                  <button id="copyResult" class="icon-button" type="button" title="Copiar resultado" aria-label="Copiar resultado">
+                    <span aria-hidden="true">□</span>
+                  </button>
+                </div>
+                <div class="table-responsive mt-3">
+                  <table class="table table-sm align-middle step-table">
+                    <thead>
+                      <tr>
+                        <th>Posicion</th>
+                        <th>Texto</th>
+                        <th>Clave</th>
+                        <th>Operacion</th>
+                        <th>Resultado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="stepsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="aesLab" class="lab-module">
+          <div class="lab-panel">
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mb-3">
+              <div>
+                <div class="section-kicker">Modulo 2</div>
+                <h1 class="h4 mb-0">AES-256 CBC</h1>
+              </div>
+              <span class="mode-badge">CBC + PKCS7</span>
+            </div>
+
+            <form id="aesForm" class="row g-3">
+              <div class="col-12 col-lg-8">
+                <label for="aesPlaintext" class="form-label">Texto Plano</label>
+                <textarea id="aesPlaintext" class="form-control code-input" rows="4">Mensaje educativo AES</textarea>
+              </div>
+              <div class="col-12 col-lg-4">
+                <label class="form-label">Key</label>
+                <div class="readonly-box">Generada automaticamente</div>
+                <label class="form-label mt-3">IV</label>
+                <div class="readonly-box">Aleatorio por cifrado</div>
+                <button class="btn btn-primary w-100 mt-3" type="submit">Cifrar AES-256</button>
+              </div>
+            </form>
+
+            <div id="aesAlert" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12 col-lg-5">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Flujo</div>
+                <div id="aesFlowView" class="flow-view"></div>
+              </div>
+            </section>
+            <section class="col-12 col-lg-7">
+              <div class="lab-panel h-100">
+                <div class="d-flex justify-content-between gap-2 align-items-start">
+                  <div class="min-w-0">
+                    <div class="section-kicker">Panel Tecnico</div>
+                    <label class="form-label mb-0">Base64 Resultante</label>
+                    <div id="aesResultText" class="result-text result-text-sm">Pendiente</div>
+                  </div>
+                  <button id="copyAesResult" class="icon-button" type="button" title="Copiar Base64" aria-label="Copiar Base64">
+                    <span aria-hidden="true">□</span>
+                  </button>
+                </div>
+                <div class="technical-grid mt-3" id="aesTechnicalPanel"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12 col-lg-7">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Descifrado</div>
+                <form id="aesDecryptForm" class="row g-3 mt-0">
+                  <div class="col-12">
+                    <label for="aesDecryptBase64" class="form-label">Base64 Resultante</label>
+                    <textarea id="aesDecryptBase64" class="form-control code-input" rows="3"></textarea>
+                  </div>
+                  <div class="col-12 col-lg-6">
+                    <label for="aesDecryptKey" class="form-label">Key Base64</label>
+                    <input id="aesDecryptKey" class="form-control code-input">
+                  </div>
+                  <div class="col-12 col-lg-6">
+                    <label for="aesDecryptIv" class="form-label">IV Base64</label>
+                    <input id="aesDecryptIv" class="form-control code-input">
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-outline-primary w-100" type="submit">Descifrar AES-256</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+            <section class="col-12 col-lg-5">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Texto Plano</div>
+                <div id="aesPlainResult" class="result-text result-text-sm">Pendiente</div>
+                <div id="aesDecryptFlow" class="flow-view compact-flow"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="rsaLab" class="lab-module">
+          <div class="lab-panel">
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mb-3">
+              <div>
+                <div class="section-kicker">Modulo 3</div>
+                <h1 class="h4 mb-0">RSA OAEP</h1>
+              </div>
+              <button id="generateRsaKeys" class="btn btn-outline-primary" type="button">Generar llaves</button>
+            </div>
+
+            <form id="rsaForm" class="row g-3">
+              <div class="col-12 col-lg-8">
+                <label for="rsaPlaintext" class="form-label">Mensaje</label>
+                <textarea id="rsaPlaintext" class="form-control code-input" rows="4">Mensaje educativo RSA</textarea>
+              </div>
+              <div class="col-12 col-lg-4">
+                <label class="form-label">Llaves en memoria</label>
+                <div id="rsaKeyStatus" class="readonly-box">Pendiente</div>
+                <button class="btn btn-primary w-100 mt-3" type="submit">Ejecutar RSA</button>
+              </div>
+            </form>
+
+            <div id="rsaAlert" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12 col-lg-5">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Flujo</div>
+                <div id="rsaFlowView" class="flow-view"></div>
+              </div>
+            </section>
+            <section class="col-12 col-lg-7">
+              <div class="lab-panel h-100">
+                <div class="d-flex justify-content-between gap-2 align-items-start">
+                  <div class="min-w-0">
+                    <div class="section-kicker">Ciphertext</div>
+                    <div id="rsaCiphertext" class="result-text result-text-sm">Pendiente</div>
+                  </div>
+                  <button id="copyRsaCiphertext" class="icon-button" type="button" title="Copiar ciphertext" aria-label="Copiar ciphertext">
+                    <span aria-hidden="true">□</span>
+                  </button>
+                </div>
+                <div class="technical-grid mt-3" id="rsaTechnicalPanel"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12">
+              <div class="lab-panel">
+                <div class="section-kicker">Llaves PEM</div>
+                <div class="accordion mt-3" id="rsaPemAccordion">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#publicKeyPanel" aria-expanded="false" aria-controls="publicKeyPanel">
+                        Public Key PEM
+                      </button>
+                    </h2>
+                    <div id="publicKeyPanel" class="accordion-collapse collapse" data-bs-parent="#rsaPemAccordion">
+                      <div class="accordion-body">
+                        <pre id="rsaPublicKeyPem" class="pem-block">Pendiente</pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#privateKeyPanel" aria-expanded="false" aria-controls="privateKeyPanel">
+                        Private Key PEM
+                      </button>
+                    </h2>
+                    <div id="privateKeyPanel" class="accordion-collapse collapse" data-bs-parent="#rsaPemAccordion">
+                      <div class="accordion-body">
+                        <pre id="rsaPrivateKeyPem" class="pem-block">Pendiente</pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="hybridLab" class="lab-module">
+          <div class="lab-panel">
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mb-3">
+              <div>
+                <div class="section-kicker">Modulo 4</div>
+                <h1 class="h4 mb-0">Criptografia Hibrida</h1>
+              </div>
+              <span class="mode-badge">AES para datos + RSA para key</span>
+            </div>
+
+            <form id="hybridForm" class="row g-3">
+              <div class="col-12 col-lg-8">
+                <label for="hybridMessage" class="form-label">Mensaje</label>
+                <textarea id="hybridMessage" class="form-control code-input" rows="4">Mensaje educativo hibrido</textarea>
+              </div>
+              <div class="col-12 col-lg-4">
+                <label class="form-label">Transmision</label>
+                <div class="readonly-box">Ciphertext + Encrypted Key + IV</div>
+                <button class="btn btn-primary w-100 mt-3" type="submit">Simular flujo hibrido</button>
+              </div>
+            </form>
+
+            <div id="hybridAlert" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12 col-lg-6">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Mensaje</div>
+                <div id="hybridMessageFlow" class="flow-view"></div>
+              </div>
+            </section>
+            <section class="col-12 col-lg-6">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">AES Key</div>
+                <div id="hybridKeyFlow" class="flow-view"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12 col-lg-5">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Transmision</div>
+                <div class="technical-grid mt-3" id="hybridTransmission"></div>
+              </div>
+            </section>
+            <section class="col-12 col-lg-7">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Recepcion</div>
+                <div id="hybridReceiveFlow" class="flow-view"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <section class="col-12 col-lg-6">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Explicacion</div>
+                <div class="explanation-list mt-3" id="hybridExplanations"></div>
+              </div>
+            </section>
+            <section class="col-12 col-lg-6">
+              <div class="lab-panel h-100">
+                <div class="section-kicker">Panel Tecnico</div>
+                <div class="technical-grid mt-3" id="hybridTechnicalPanel"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/lab_navigation.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vigenere_lab.js') }}"></script>
+<script src="{{ url_for('static', filename='js/aes_lab.js') }}"></script>
+<script src="{{ url_for('static', filename='js/rsa_lab.js') }}"></script>
+<script src="{{ url_for('static', filename='js/hybrid_lab.js') }}"></script>
+{% endblock %}

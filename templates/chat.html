@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Chat | CryptoChat Educativo{% endblock %}
+
+{% block content %}
+<section class="workspace-band">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mb-3">
+      <div>
+        <div class="section-kicker">Modulo 5</div>
+        <h1 class="h4 mb-0">Chat en Tiempo Real</h1>
+      </div>
+      <div id="socketStatus" class="socket-status">Desconectado</div>
+    </div>
+
+    <ul class="nav nav-tabs app-tabs mb-3" id="chatTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#usersChat" type="button" role="tab" aria-controls="usersChat" aria-selected="true">Usuarios</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="hacker-tab" data-bs-toggle="tab" data-bs-target="#hackerView" type="button" role="tab" aria-controls="hackerView" aria-selected="false">Hacker View</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="usersChat" role="tabpanel" aria-labelledby="users-tab" tabindex="0">
+        <div class="row g-3 align-items-stretch">
+          <section class="col-12 col-xl-6">
+            <div class="lab-panel chat-panel h-100" data-user-panel="A">
+              <div class="d-flex justify-content-between gap-2 align-items-center">
+                <div>
+                  <div class="section-kicker">Panel izquierdo</div>
+                  <h2 class="h5 mb-0">Usuario A</h2>
+                </div>
+                <span class="mode-badge">A → B</span>
+              </div>
+
+              <form class="chat-form mt-3" data-sender="A">
+                <label for="messageA" class="form-label">Texto Original</label>
+                <textarea id="messageA" class="form-control code-input" rows="3">HOLA MUNDO</textarea>
+
+                <div class="algorithm-checks mt-3" role="group" aria-label="Algoritmo Usuario A">
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-A" value="vigenere" checked>
+                    <span>Vigenere</span>
+                  </label>
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-A" value="aes-256-cbc">
+                    <span>AES-256</span>
+                  </label>
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-A" value="rsa-oaep">
+                    <span>RSA</span>
+                  </label>
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-A" value="hybrid">
+                    <span>RSA + AES</span>
+                  </label>
+                </div>
+
+                <button class="btn btn-primary w-100 mt-3" type="submit">Enviar a Usuario B</button>
+              </form>
+
+              <div class="message-stream chat-stream mt-3" id="messagesA"></div>
+            </div>
+          </section>
+
+          <section class="col-12 col-xl-6">
+            <div class="lab-panel chat-panel h-100" data-user-panel="B">
+              <div class="d-flex justify-content-between gap-2 align-items-center">
+                <div>
+                  <div class="section-kicker">Panel derecho</div>
+                  <h2 class="h5 mb-0">Usuario B</h2>
+                </div>
+                <span class="mode-badge">B → A</span>
+              </div>
+
+              <form class="chat-form mt-3" data-sender="B">
+                <label for="messageB" class="form-label">Texto Original</label>
+                <textarea id="messageB" class="form-control code-input" rows="3">HELLO USER A</textarea>
+
+                <div class="algorithm-checks mt-3" role="group" aria-label="Algoritmo Usuario B">
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-B" value="vigenere" checked>
+                    <span>Vigenere</span>
+                  </label>
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-B" value="aes-256-cbc">
+                    <span>AES-256</span>
+                  </label>
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-B" value="rsa-oaep">
+                    <span>RSA</span>
+                  </label>
+                  <label class="algorithm-check">
+                    <input type="checkbox" name="algorithm-B" value="hybrid">
+                    <span>RSA + AES</span>
+                  </label>
+                </div>
+
+                <button class="btn btn-primary w-100 mt-3" type="submit">Enviar a Usuario A</button>
+              </form>
+
+              <div class="message-stream chat-stream mt-3" id="messagesB"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="hackerView" role="tabpanel" aria-labelledby="hacker-tab" tabindex="0">
+        <div class="lab-panel hacker-panel">
+          <div class="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center">
+            <div>
+              <div class="section-kicker">Modulo 6</div>
+              <h2 class="h5 mb-0">Hacker View</h2>
+            </div>
+            <span class="mode-badge">Interceptado en red</span>
+          </div>
+          <div class="message-stream chat-stream mt-3" id="hackerMessages"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

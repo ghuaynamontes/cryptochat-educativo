@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Learn | CryptoChat Educativo{% endblock %}
+{% block body_class %}dark-page{% endblock %}
+
+{% block content %}
+<section class="dark-shell">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="dark-hero">
+      <div>
+        <div class="section-kicker terminal-green">Centro de aprendizaje</div>
+        <h1 class="dark-title">Learn</h1>
+      </div>
+      <div class="dark-stat">
+        <span>Temas</span>
+        <strong>4</strong>
+      </div>
+    </div>
+
+    <div class="learn-grid">
+      <article class="dark-panel learn-card">
+        <div class="section-kicker terminal-green">Clasica</div>
+        <h2>Vigenere</h2>
+        <p>Vigenere cifra letras sumando cada posicion del mensaje con una letra de la clave repetida. Es util para aprender sustitucion polialfabetica, aunque no es seguro para uso moderno.</p>
+        <div class="flow-diagram">
+          <span>Texto</span>
+          <span>Clave repetida</span>
+          <span>Suma mod 26</span>
+          <span>Ciphertext</span>
+        </div>
+      </article>
+
+      <article class="dark-panel learn-card">
+        <div class="section-kicker terminal-green">Simetrica</div>
+        <h2>AES</h2>
+        <p>AES usa la misma llave para cifrar y descifrar. En este proyecto se usa AES-256-CBC con padding PKCS7 e IV aleatorio para mostrar el proceso por bloques.</p>
+        <div class="flow-diagram">
+          <span>Texto plano</span>
+          <span>Padding</span>
+          <span>AES Encrypt</span>
+          <span>Ciphertext</span>
+        </div>
+      </article>
+
+      <article class="dark-panel learn-card">
+        <div class="section-kicker terminal-green">Asimetrica</div>
+        <h2>RSA</h2>
+        <p>RSA trabaja con una clave publica y una clave privada. La publica cifra, la privada descifra. OAEP agrega padding moderno para proteger el cifrado.</p>
+        <div class="flow-diagram">
+          <span>Mensaje</span>
+          <span>Public Key</span>
+          <span>RSA Encrypt</span>
+          <span>Private Key</span>
+          <span>Mensaje original</span>
+        </div>
+      </article>
+
+      <article class="dark-panel learn-card">
+        <div class="section-kicker terminal-green">Uso real</div>
+        <h2>Criptografia hibrida</h2>
+        <p>Los sistemas reales suelen cifrar el mensaje con AES y cifrar solo la llave AES con RSA. Asi combinan velocidad simetrica con distribucion segura de llaves.</p>
+        <div class="flow-diagram">
+          <span>AES Key</span>
+          <span>Mensaje + AES</span>
+          <span>RSA cifra key</span>
+          <span>Transmision</span>
+          <span>Descifrado</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

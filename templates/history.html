@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Historial | CryptoChat Educativo{% endblock %}
+{% block body_class %}dark-page{% endblock %}
+
+{% block content %}
+<section class="dark-shell">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="dark-hero">
+      <div>
+        <div class="section-kicker terminal-green">Modulo 7</div>
+        <h1 class="dark-title">Historial</h1>
+      </div>
+      <div class="dark-stat">
+        <span>Eventos</span>
+        <strong id="historyCount">0</strong>
+      </div>
+    </div>
+
+    <section class="dark-panel">
+      <form id="historyFilters" class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+          <label for="historyAlgorithm" class="form-label">Algoritmo</label>
+          <select id="historyAlgorithm" class="form-select dark-input">
+            <option value="">Todos</option>
+            {% for algorithm in algorithms %}
+              <option value="{{ algorithm.id }}">{{ algorithm.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-md-3">
+          <label for="historyLimit" class="form-label">Limite</label>
+          <input id="historyLimit" class="form-control dark-input" type="number" min="1" max="100" value="50">
+        </div>
+        <div class="col-12 col-md-5">
+          <button class="btn btn-terminal w-100" type="submit">Consultar historial</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="dark-panel mt-3">
+      <div class="table-responsive">
+        <table class="table dark-table align-middle">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Algoritmo</th>
+              <th>Emisor</th>
+              <th>Receptor</th>
+              <th>Ciphertext</th>
+            </tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+      <div id="historyEmpty" class="empty-state d-none">Sin registros.</div>
+      <div id="historyError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+    </section>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
